@@ -228,7 +228,7 @@ If you use ChromoScaf, please cite the accompanying article (citation to be adde
 
 T. H. Tran, K. X. Nguyen, Q.-H. Le-Ngoc, N. D. D. Nguyen, N. T. Nguyen and P. H. Dang, ChromoScaf: Calibrated Inference of
 Chromophore Bands and Natural-Product Scaffolds from UV–Vis Spectra of Crude Plant Extracts with a Convolutional Ensemble Trained
-on Simulated Mixtures, software version 1.0.0, 2026 (archive DOI to be added on publication).
+on Simulated Mixtures, software version 1.0.0, 2026, https://doi.org/10.5281/zenodo.25025742.
 
 ## Contact
 
