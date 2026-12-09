@@ -48,7 +48,7 @@ For every spectrum:
 - Reference spectra: published measured spectra (PhotochemCAD, NIST Chemistry WebBook, IS-DB, Mabry et al. 1970, Sangster 1965 and
   journal articles) and λmax values compiled from monographs (Mabry 1970, Scott 1964, Harborne 1958) and published articles; leaf
   pigments from the band parameters of Lichtenthaler (1987) and Porra (1989). Only natural compounds measured in polar solvents.
-  The library, with the source of every record, is part of the Zenodo data record.
+  An index of the library (identity, class and source of every record, without the spectra) is part of the Zenodo data record.
 
 ## 3. Validation
 
@@ -116,12 +116,13 @@ python self_test.py
 
 The weights and calibration files (about 820 MB unpacked, 760 MB as an archive) are not stored in this repository. They are in the
 archive `ChromoScaf_weights_v1.0.0.zip` of the Zenodo data record of the article, which also holds the simulated test sets, the
-results behind the figures and tables, the measured test spectra, the spectra of the crude extracts and the reference library.
+results behind the figures and tables, the measured test spectra, the spectra of the crude extracts and an index of the reference
+library.
 `download_weights.py` downloads that archive, checks its MD5 sum and the MD5 sums of the unpacked files (`weights_md5.json`) and
 unpacks it into `models/` (`main/`, `auxiliary/`, `pigment_free_embedding/`).
 
-The weights, calibration files, test sets and reference library are archived in the Zenodo data record
-https://doi.org/10.5281/zenodo.24994763 (CC BY 4.0). The constant `ZENODO_RECORD` at the top of `download_weights.py` holds its
+The weights, calibration files, test sets and the index of the reference library are archived in the Zenodo data record
+https://doi.org/10.5281/zenodo.25017398 (CC BY 4.0). The constant `ZENODO_RECORD` at the top of `download_weights.py` holds its
 record number. To work offline, download the archive by hand and run `python download_weights.py --from-dir FOLDER` (FOLDER holds
 the archive), or pass the URL of the folder holding the archive with `--url`. Unpacking the archive by hand into the repository
 folder gives the same layout.
