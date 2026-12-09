@@ -94,6 +94,14 @@ optimistic. The model has not been tested on crude extracts of known composition
   received a wrong scaffold at likely or higher (read as flavone or chalcone, flavonol, flavone and coumarin, respectively). Being
   inside the domain therefore does not guarantee that the named scaffolds are right: scaffold names in the 310–340 and 350–390 nm
   bands are hypotheses to confirm by HPLC-DAD, LC-MS or NMR, and statements about an extract should start from the bands.
+- Spectra that end before 700 nm give unreliable anthocyanin and leaf-pigment outputs. All training mixtures covered 240–700 nm; a
+  missing red end is replaced by an exponential decay from the last measured point. When the 24 crude-extract spectra of the
+  article (measured to 700 nm; `ChromoScaf_crude_extracts_E01-E24.csv` in the Zenodo data record) were cut at 600 nm, the mean
+  anthocyanin probability rose from 0.007 to 0.30 and 5 of 24 extracts reached 0.6 or more (none with the full range); with a
+  constant baseline offset of 2.5 % of A_max added to the cut spectra, 18 of 24 did. The same kind of offset (−5 % to +10 % of
+  A_max) added to the full-range spectra gave no anthocyanin probability of 0.6 or more (highest 0.30). Cutting at 600 nm also
+  removes the chlorophyll band near 665 nm: leaf pigments were detected in 7 of 24 cut spectra instead of 20 of 24, and the mean
+  leaf-pigment share fell from 0.16 to 0.07. Do not report anthocyanins or leaf pigments from a spectrum that ends before 700 nm.
 - Spectra flagged outside the applicability domain get no shares and no scaffold profile.
 
 ## 5. Installation
@@ -140,8 +148,11 @@ python -m chromoscaf --out results examples/synthetic_spectra.csv
 | SPC (.spc) | Shimadzu UVProbe files and Thermo/Galactic SPC (new format, single or multi-file) |
 | Excel (.xlsx) | first worksheet, same layouts as delimited text |
 
-Spectra must cover 240 nm to at least 450 nm (preferably ≥ 600 nm) with A_max ≤ 2 (dilute otherwise); measure in methanol or ethanol,
-1 cm cell. Text files whose header mentions transmittance (%T) are converted to absorbance.
+Measure spectra from 240 to 700 nm in methanol or ethanol, 1 cm cell, with A_max ≤ 2 (dilute otherwise), against a blank of the same
+solvent so that the baseline at the red end is close to zero. The program also reads spectra that end anywhere after 450 nm and
+replaces the missing red end by an exponential decay (it prints a warning only below 600 nm), but the anthocyanin and leaf-pigment
+outputs of spectra that end before 700 nm are not reliable (section 4); for such spectra, read only the bands below 400 nm and their
+scaffolds. Text files whose header mentions transmittance (%T) are converted to absorbance.
 
 **Options**: `--sample-table samples.csv` (columns `sample`, `plant_part`; leaf pigments in a non-leaf extract are flagged),
 `--no-figure`, `--no-aux` (skip the auxiliary model), `--no-pigment-free`, `--rename OLD=NEW`, `--model DIR` (main model folder,
