@@ -21,7 +21,9 @@ Shares are fractions of absorption area, not concentrations. See README.md for v
 Usage: python -m chromoscaf --out RESULTS_DIR [--sample-table samples.csv] [--no-figure] FILE [FILE ...]
 FILE: delimited text (two columns nm/absorbance, a wide table with one column per sample, Agilent Cary paired columns, decimal
 commas), PerkinElmer ASCII .sp, JCAMP-DX (.jdx/.dx), SPC (Shimadzu UVProbe or Thermo/Galactic) or Excel .xlsx (see chromoscaf/io_utils.py).
-Spectra must cover 240 nm to >= 450 nm (preferably >= 600 nm) with A_max <= 2. Weights are read from models/ (see download_weights.py).
+Measure spectra from 240 to 700 nm with A_max <= 2. Spectra that end after 450 nm are read (the missing red end is extrapolated), but
+the anthocyanin and leaf-pigment outputs of spectra that end before 700 nm are not reliable (README.md, Limitations).
+Weights are read from models/ (see download_weights.py).
 """
 import argparse
 import json
