@@ -16,7 +16,7 @@ from pathlib import Path
 
 # Record number of the Zenodo data record that holds ChromoScaf_weights_v1.0.0.zip (the number after /records/ in the record URL).
 # It is set when the record is published; until then use --from-dir or --url.
-ZENODO_RECORD = "TO_BE_FILLED"
+ZENODO_RECORD = "24994763"  # https://doi.org/10.5281/zenodo.24994763
 ROOT = Path(__file__).resolve().parent
 
 

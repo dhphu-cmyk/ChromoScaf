@@ -112,10 +112,11 @@ results behind the figures and tables, the measured test spectra, the spectra of
 `download_weights.py` downloads that archive, checks its MD5 sum and the MD5 sums of the unpacked files (`weights_md5.json`) and
 unpacks it into `models/` (`main/`, `auxiliary/`, `pigment_free_embedding/`).
 
-The constant `ZENODO_RECORD` at the top of `download_weights.py` holds the record number of the Zenodo data record. It reads
-`TO_BE_FILLED` until the record is published; until then, download the archive by hand and run
-`python download_weights.py --from-dir FOLDER` (FOLDER holds the archive), or pass the URL of the folder holding the archive with
-`--url`. Unpacking the archive by hand into the repository folder gives the same layout.
+The weights, calibration files, test sets and reference library are archived in the Zenodo data record
+https://doi.org/10.5281/zenodo.24994763 (CC BY 4.0). The constant `ZENODO_RECORD` at the top of `download_weights.py` holds its
+record number. To work offline, download the archive by hand and run `python download_weights.py --from-dir FOLDER` (FOLDER holds
+the archive), or pass the URL of the folder holding the archive with `--url`. Unpacking the archive by hand into the repository
+folder gives the same layout.
 
 `self_test.py` runs the example and compares the result with the expected output. CPU is sufficient: 25 models on a few dozen
 spectra take about a minute.
