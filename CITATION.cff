@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use ChromoScaf, please cite the accompanying article and this software."
+title: "ChromoScaf: calibrated inference of chromophore bands and natural-product scaffolds from UV-Vis spectra of crude plant extracts"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/dhphu-cmyk/ChromoScaf"
+authors:
+  - family-names: Tran
+    given-names: Tu Hoai
+    affiliation: "Faculty of Chemistry, University of Science, Ho Chi Minh City; Vietnam National University Ho Chi Minh City, Viet Nam"
+  - family-names: Nguyen
+    given-names: Khanh Xuan
+    affiliation: "Faculty of Chemistry, University of Science, Ho Chi Minh City; Vietnam National University Ho Chi Minh City, Viet Nam"
+  - family-names: Le-Ngoc
+    given-names: Quoc-Huy
+    affiliation: "Aitomatic, Inc., Palo Alto, CA, USA"
+  - family-names: Nguyen
+    given-names: Ngoc Diem Doan
+    affiliation: "Faculty of Chemistry, University of Science, Ho Chi Minh City; Vietnam National University Ho Chi Minh City, Viet Nam"
+  - family-names: Nguyen
+    given-names: Nhan Trung
+    affiliation: "Faculty of Chemistry, University of Science, Ho Chi Minh City; Vietnam National University Ho Chi Minh City, Viet Nam"
+  - family-names: Dang
+    given-names: Phu Hoang
+    affiliation: "Faculty of Chemistry, University of Science, Ho Chi Minh City; Vietnam National University Ho Chi Minh City, Viet Nam"
+    orcid: "https://orcid.org/0000-0002-4989-9315"
+    email: dhphu@hcmus.edu.vn
