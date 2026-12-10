@@ -440,11 +440,11 @@ def main():
         det = []
         if LP and row["domain"] != "out":
             P2m_, CLS2_ = PRED["aux"]
-            nen = float(P2m_[i, CLS2_.index("background")]) if "background" in CLS2_ else 0.0
+            background_share = float(P2m_[i, CLS2_.index("background")]) if "background" in CLS2_ else 0.0
             members = [c for c in CLS2_ if c in LEAF_PIGMENTS]
-            ps = sum(float(P2m_[i, CLS2_.index(c)]) for c in members) / max(1 - nen, 1e-9)
+            ps = sum(float(P2m_[i, CLS2_.index(c)]) for c in members) / max(1 - background_share, 1e-9)
             for c, v in LP.items():
-                pc = float(P2m_[i, CLS2_.index(c)]) / max(1 - nen, 1e-9)
+                pc = float(P2m_[i, CLS2_.index(c)]) / max(1 - background_share, 1e-9)
                 if pc >= v["threshold"] and pc / max(ps, 1e-9) >= v["min_share_of_supergroup"]:
                     det.append((c, pc))
             det.sort(key=lambda z: -z[1])
@@ -472,8 +472,8 @@ def main():
             for order, (sid, m) in enumerate(SP["scaffolds"].items()):
                 if role(m) in PRED:
                     Pm_, CLS_ = PRED[role(m)]
-                    nen = float(Pm_[i, CLS_.index("background")]) if "background" in CLS_ else 0.0
-                    v = sum(float(Pm_[i, CLS_.index(c)]) for c in m["root_classes"]) / max(1 - nen, 1e-9)
+                    background_share = float(Pm_[i, CLS_.index("background")]) if "background" in CLS_ else 0.0
+                    v = sum(float(Pm_[i, CLS_.index(c)]) for c in m["root_classes"]) / max(1 - background_share, 1e-9)
                     if m.get("calibration") == "platt":
                         s_ = min(max(v, EPS_SCORE), 1 - EPS_SCORE)
                         p_ = float(1 / (1 + np.exp(-(m["a"] * np.log(s_ / (1 - s_)) + m["b"]))))
