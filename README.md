@@ -1,11 +1,11 @@
-# ChromoScaf: natural-product scaffolds from UV-Vis spectra of plant extracts
+# ChromoScaf: deep-learning inference of natural-product scaffolds from UV–Vis spectra of crude plant extracts
 
 ChromoScaf (Chromophore + Scaffold) reads the UV-Vis spectrum (240–700 nm) of a plant extract and reports which natural-product
 chromophore families and scaffolds contribute to it. It is an ensemble of 1D convolutional neural networks trained on simulated
 mixtures of reference spectra. Outputs are shares of absorption area and calibrated probabilities, not concentrations.
 
-Version 1.0.0. This is the code of the article "ChromoScaf: Calibrated Inference of Chromophore Bands and Natural-Product Scaffolds
-from UV–Vis Spectra of Crude Plant Extracts with a Convolutional Ensemble Trained on Simulated Mixtures" (section 7). The trained
+Version 1.0.0. This is the code of the article "ChromoScaf: deep-learning inference of natural-product scaffolds from UV–Vis
+spectra of crude plant extracts" (section 7). The trained
 weights, the calibration files and the data behind the article are in the Zenodo data record (section 5).
 
 ## 1. What it reports
@@ -226,9 +226,9 @@ checks them).
 If you use ChromoScaf, please cite the accompanying article (citation to be added on publication) and this software (see
 `CITATION.cff`):
 
-T. H. Tran, K. X. Nguyen, Q.-H. Le-Ngoc, N. D. D. Nguyen, N. T. Nguyen and P. H. Dang, ChromoScaf: Calibrated Inference of
-Chromophore Bands and Natural-Product Scaffolds from UV–Vis Spectra of Crude Plant Extracts with a Convolutional Ensemble Trained
-on Simulated Mixtures, software version 1.0.0, 2026, https://doi.org/10.5281/zenodo.25025742.
+T. H. Tran, K. X. Nguyen, Q.-H. Le-Ngoc, N. D. D. Nguyen, N. T. Nguyen and P. H. Dang, ChromoScaf: deep-learning inference of
+natural-product scaffolds from UV–Vis spectra of crude plant extracts, software version 1.0.0, 2026,
+https://doi.org/10.5281/zenodo.25025742.
 
 ## Contact
 

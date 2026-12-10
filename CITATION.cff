@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use ChromoScaf, please cite the accompanying article and this software."
-title: "ChromoScaf: calibrated inference of chromophore bands and natural-product scaffolds from UV-Vis spectra of crude plant extracts"
+title: "ChromoScaf: deep-learning inference of natural-product scaffolds from UV–Vis spectra of crude plant extracts"
 version: 1.0.0
 license: MIT
 repository-code: "https://github.com/dhphu-cmyk/ChromoScaf"
