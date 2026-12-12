@@ -93,7 +93,7 @@ BAND_THRESHOLD = 0.05
 BAND_DISPLAY = 0.30
 # Probability that each band is present (share of the specific absorption >= 0.05): Platt scaling per band,
 # p = sigmoid(a * logit(s) + b), fitted on out-of-fold mixtures of the simulator closest to measured extracts; on three other
-# simulators the expected calibration error was 0.011-0.026. models/main/band_calibration.json ({"bands": {...}}) overrides it.
+# simulators the expected calibration error was 0.010-0.026. models/main/band_calibration.json ({"bands": {...}}) overrides it.
 BAND_CALIBRATION = {"band_270_290": {"a": 0.9566977918089123, "b": 1.7444810608318728}, "band_310_340": {"a": 0.9870888855515624, "b": 1.2589095243419517}, "band_350_390": {"a": 0.7383605945365843, "b": 0.8330980732291082}, "anthocyanin": {"a": 2.0355431378186664, "b": 5.245397585731598}, "other": {"a": 0.7133817800938671, "b": 0.1188070531256876}}
 
 
@@ -626,7 +626,7 @@ def main():
         if with_p:
             L += ["Probability that each band is present (columns `band_prob_*`, `band_probability`): Platt scaling per band, fitted "
                   "on the simulator closest to measured extracts. On three other simulators the expected calibration error was "
-                  "0.011-0.026; bands at very likely (>= 0.8) were present in 0.86-0.90 of mixtures, at likely (0.6-0.8) in 0.68-0.71. "
+                  "0.010-0.026; bands at very likely (>= 0.8) were present in 0.86-0.90 of mixtures, at likely (0.6-0.8) in 0.68-0.71. "
                   "The column lists bands with probability >= 0.30.", ""]
         L += ["| Sample | Bands present (share >= 0.05, decreasing) | Top band |" + (" Band probability (tier) |" if with_p else ""),
               "|---|---|---|" + ("---|" if with_p else "")]

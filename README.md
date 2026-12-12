@@ -34,8 +34,9 @@ For every spectrum:
 - Main model (`models/main`, 18 scaffolds); the auxiliary model (`models/auxiliary`, 8 scaffolds) adds alkaloid (aporphine, indole,
   quinoline, purine, benzylisoquinoline), quinone, betalain and phyllobilin classes and separates chlorophyll from carotenoid.
 - Testing and calibration used three realistic simulators (realistic simulators 1–3), built after a comparison with measured crude
-  extracts: broad non-specific absorption at 300–400 nm, leaf-pigment bands shaped after measured standards, white noise as in
-  measured extracts and an instrument notch near 634 nm; they differ in the class priors. The networks were not retrained on them.
+  extracts: broad non-specific absorption at 300–400 nm and white noise as in measured extracts. Realistic simulators 2 and 3 also
+  shape the leaf-pigment bands after measured standards and add an instrument notch near 634 nm; realistic simulator 1 keeps the
+  literature band parameters and has no notch. The three also differ in the class priors. The networks were not retrained on them.
 - Scaffold probabilities: Platt scaling per scaffold, p = sigmoid(a · logit(s) + b), of the predicted scaffold share s on
   out-of-fold predictions for compounds unseen in training. The initial calibration was fitted on the training simulator. The
   released recalibration refits the 18 main-model scaffolds on realistic simulator 2; the CNN weights are unchanged. The initial
@@ -55,7 +56,7 @@ For every spectrum:
 | Test | Result |
 |---|---|
 | Training simulator, compounds unseen in training: mean absolute error of super-group shares (incl. background) | 0.058 (linear unmixing, NNLS: 0.096) |
-| Same, specific absorption; with instrument effects | 0.073; 0.076 |
+| Same, specific absorption; with instrument effects (each effect with probability 0.5, the deposited test set); with a 1 % lamp-change step, 5 nm slit and +1 nm shift on every spectrum | 0.073; 0.073; 0.076 |
 | Scaffold profile calibration, 5-fold cross-validation (folds by compound): recalibration vs initial calibration for the 18 main-model scaffolds on realistic simulator 2 | log-loss 0.2810 vs 0.2828; Brier score 0.0794 vs 0.0808; expected calibration error 0.0028 vs 0.0177 (on the training simulator: log-loss 0.2636 vs 0.2585, Brier score 0.0754 vs 0.0739) |
 | Platt scaling (initial calibration) vs isotonic regression, training simulator, 26 scaffolds pooled | log-loss 0.1975 vs 0.2006; Brier score 0.0548 vs 0.0551; expected calibration error 0.0025 vs 0.0055 |
 | Scaffold profile, cross-validation on realistic simulator 2 (main model, recalibration): observed accuracy for very likely / likely / candidate / weak candidate | 0.94 / 0.66 / 0.46 / 0.09 (initial calibration on the training simulator: 0.91 / 0.62 / 0.46 / 0.08) |
@@ -65,9 +66,9 @@ For every spectrum:
 | Recognition ceiling: simulated mixtures of unseen compounds (all scaffolds: realistic simulator 2), false-positive rate 0.05, scaffold ≥ 0.20 of the specific absorption | recall ≥ 0.80 (tier I) only for anthocyanin and betalain; 0.50–0.80 (tier II) for 3 scaffolds; < 0.50 (tier III) for 21 |
 | Applicability domain, internal out-of-distribution tests (AUROC) | Mahalanobis distance and between-model sd 0.62–0.75; nearest-neighbour distance 0.46–0.48 |
 | Measured spectra: 25 mixtures of gallic acid, ferulic acid and quercetin (Paula et al. 2017, *J. Apic. Res.* 56:569–580, doi:10.1080/00218839.2017.1370904; digitised) | mean absolute error of the six band and leaf-pigment shares 0.0269 (actual concentrations); top-ranked band and scaffold present in 25/25 |
-| Measured spectra of 9 flavan-3-ol standards (catechin, epicatechin, procyanidins B2, B3 and C1, grape-seed extract; Halberg, Heide & Rinnan 2026, *Food Res. Int.*, doi:10.1016/j.foodres.2026.119152; data CC BY 4.0) | flavan-3-ol ranked first in 1/9 and among the top three in 6/9; simple phenol (same single band near 280 nm) ranked first in the others; these spectra have low absorbance (maximum 0.04–0.18) |
+| Measured spectra of flavan-3-ol standards and a grape-seed extract (9 spectra: catechin, epicatechin, procyanidins B2, B3 and C1, grape-seed extract; Halberg, Heide & Rinnan 2026, *Food Res. Int.*, doi:10.1016/j.foodres.2026.119152; data CC BY 4.0) | flavan-3-ol ranked first only for the grape-seed extract (1/9 spectra; 0/8 standards) and among the top three in 6/9; simple phenol (same single band near 280 nm) ranked first in the others; these spectra have low absorbance (maximum 0.04–0.18) |
 | Pigment-free similarity (measured spectra plus measured leaf pigments at 0.3 of the absorption area) | similarity to the pigment-free spectrum 0.93–0.96 |
-| Measured spectra of 31 reference compounds, most of them new to the model (29 without a measured spectrum in the training library, 21 absent from it altogether; pharmacopoeia reference spectra and spectra digitised from published figures; 12 scaffolds plus 3 compounds without a listed scaffold), each mixed into simulated extracts | flavan-3-ols partly recognised (top-ranked in 0.33 of mixtures); stilbenes and berberine ranked but with low probabilities; lignans, ellagic acid, hydroxybenzoic and salicylic acids, simple phenols, terpenoid enones and indole alkaloids not recognised; the 270–290 nm band share is placed correctly (error ≤ 0.05) but the scaffolds inside that band are not separated → reliability levels (section 6) |
+| Measured spectra of 31 reference compounds, most of them new to the model (29 without a measured spectrum in the training library, 21 absent from it altogether; pharmacopoeia reference spectra and spectra digitised from published figures; 12 scaffolds plus 3 compounds without a listed scaffold), each mixed into simulated extracts | flavan-3-ols partly recognised (top-ranked in 0.42 of mixtures); stilbenes and berberine ranked but with low probabilities; lignans, ellagic acid, hydroxybenzoic and salicylic acids, simple phenols, terpenoid enones and indole alkaloids not recognised; the 270–290 nm band share is placed correctly (error ≤ 0.05) but the scaffolds inside that band are not separated → reliability levels (section 6) |
 
 The three compounds of the Paula set and the flavan-3-ol standards are in the training library, so the measured-spectrum results are
 optimistic. The model has not been tested on crude extracts of known composition.
@@ -199,7 +200,7 @@ unmixing by non-negative least squares 0.70–0.75), label ranking average preci
 `chromoscaf_supergroups.csv`, and the report section "Absorption bands", give this level. Band shares are estimated shares, not
 calibrated probabilities. The "other" band (alkaloids, quinones, betalains, phyllobilins) is weak. Each band also has a calibrated
 probability of being present (`band_prob_*`, `band_probability`, tiers as for scaffolds), fitted on realistic simulator 2: on
-realistic simulators 1 and 3 and on an independent draw of realistic simulator 2, the expected calibration error was 0.011–0.026,
+realistic simulators 1 and 3 and on an independent draw of realistic simulator 2, the expected calibration error was 0.010–0.026,
 and bands at very likely (≥ 0.8) were present in 0.86–0.90 of mixtures, at likely (0.6–0.8) in 0.68–0.71.
 
 **Scaffolds close to chance.** Three scaffolds are not distinguished from chance on simulated mixtures: terpenoid enone (AUPRC
@@ -209,7 +210,7 @@ times the prevalence; F1 = 0). Their probabilities carry almost no information e
 
 **Recognition ceiling.** `chromoscaf_scaffold_reliability.csv` also gives, for every scaffold, the recall reached on simulated mixtures
 of unseen compounds (realistic simulator 2, for all scaffolds; false-positive rate 0.05, scaffold ≥ 0.20 of the specific
-absorption): tier I ≥ 0.80, II 0.50–0.80, III < 0.50, and the two scaffolds whose compounds are most often the nearest spectral
+absorption): tier I ≥ 0.80, II 0.50–0.80, III < 0.50, and up to two scaffolds whose compounds are most often the nearest spectral
 neighbours. A tier III scaffold should be read as a candidate even at high probability and reported together with these confusions;
 the report lists them for the tier III scaffolds it shows.
 
