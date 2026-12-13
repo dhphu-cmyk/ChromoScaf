@@ -4,7 +4,8 @@ ChromoScaf (Chromophore + Scaffold) reads the UV-Vis spectrum (240–700 nm) of 
 chromophore families and scaffolds contribute to it. It is an ensemble of 1D convolutional neural networks trained on simulated
 mixtures of reference spectra. Outputs are shares of absorption area and calibrated probabilities, not concentrations.
 
-Version 1.0.0. This is the code of the article "ChromoScaf: deep-learning inference of natural-product scaffolds from UV–Vis
+Software version 1.0.1 (outputs identical to 1.0.0; corrected numbers in this README and in the report text); model weights
+version 1.0.0. This is the code of the article "ChromoScaf: deep-learning inference of natural-product scaffolds from UV–Vis
 spectra of crude plant extracts" (section 7). The trained
 weights, the calibration files and the data behind the article are in the Zenodo data record (section 5).
 
@@ -35,8 +36,8 @@ For every spectrum:
   quinoline, purine, benzylisoquinoline), quinone, betalain and phyllobilin classes and separates chlorophyll from carotenoid.
 - Testing and calibration used three realistic simulators (realistic simulators 1–3), built after a comparison with measured crude
   extracts: broad non-specific absorption at 300–400 nm and white noise as in measured extracts. Realistic simulators 2 and 3 also
-  shape the leaf-pigment bands after measured standards and add an instrument notch near 634 nm; realistic simulator 1 keeps the
-  literature band parameters and has no notch. The three also differ in the class priors. The networks were not retrained on them.
+  shape the leaf-pigment bands after measured standards and, in mixtures with instrument effects, add an instrument notch near
+  634 nm; realistic simulator 1 keeps the literature band parameters and has no notch. The three also differ in the class priors. The networks were not retrained on them.
 - Scaffold probabilities: Platt scaling per scaffold, p = sigmoid(a · logit(s) + b), of the predicted scaffold share s on
   out-of-fold predictions for compounds unseen in training. The initial calibration was fitted on the training simulator. The
   released recalibration refits the 18 main-model scaffolds on realistic simulator 2; the CNN weights are unchanged. The initial
@@ -123,8 +124,9 @@ library.
 unpacks it into `models/` (`main/`, `auxiliary/`, `pigment_free_embedding/`).
 
 The weights, calibration files, test sets and the index of the reference library are archived in the Zenodo data record
-https://doi.org/10.5281/zenodo.25017398 (CC BY 4.0). The constant `ZENODO_RECORD` at the top of `download_weights.py` holds its
-record number. To work offline, download the archive by hand and run `python download_weights.py --from-dir FOLDER` (FOLDER holds
+https://doi.org/10.5281/zenodo.25017398 (CC BY 4.0). Later versions of the record, listed on its page, correct descriptions in its
+README; the data files, including the weight archive, are identical in every version. The constant `ZENODO_RECORD` at the top of
+`download_weights.py` holds its record number. To work offline, download the archive by hand and run `python download_weights.py --from-dir FOLDER` (FOLDER holds
 the archive), or pass the URL of the folder holding the archive with `--url`. Unpacking the archive by hand into the repository
 folder gives the same layout.
 
@@ -228,8 +230,8 @@ If you use ChromoScaf, please cite the accompanying article (citation to be adde
 `CITATION.cff`):
 
 T. H. Tran, K. X. Nguyen, Q.-H. Le-Ngoc, N. D. D. Nguyen, N. T. Nguyen and P. H. Dang, ChromoScaf: deep-learning inference of
-natural-product scaffolds from UV–Vis spectra of crude plant extracts, software version 1.0.0, 2026,
-https://doi.org/10.5281/zenodo.25025742.
+natural-product scaffolds from UV–Vis spectra of crude plant extracts, software version 1.0.0 (the version used in the article),
+2026, https://doi.org/10.5281/zenodo.25025742. Later versions are listed on the same record page.
 
 ## Contact
 
