@@ -18,7 +18,10 @@ scaffold profile because they are more reliable on simulated mixtures; three sca
 present (columns band_prob_*, band_probability; BAND_CALIBRATION).
 Shares are fractions of absorption area, not concentrations. See README.md for validation and limitations.
 
-Usage: python -m chromoscaf --out RESULTS_DIR [--sample-table samples.csv] [--no-figure] FILE [FILE ...]
+Usage: python -m chromoscaf --out RESULTS_DIR [--sample-table samples.csv] [--solvent methanol] [--rename OLD=NEW ...]
+                            [--neighbours 3] [--no-figure] [--no-aux] [--no-pigment-free] [--model DIR] [--aux-model DIR]
+                            [--pigment-free-model DIR] FILE [FILE ...]
+All options are described below. The options of a run are printed at the start and written to chromoscaf_run_options.json.
 FILE: delimited text (two columns nm/absorbance, a wide table with one column per sample, Agilent Cary paired columns, decimal
 commas), PerkinElmer ASCII .sp, JCAMP-DX (.jdx/.dx), SPC (Shimadzu UVProbe or Thermo/Galactic) or Excel .xlsx (see chromoscaf/io_utils.py).
 Measure spectra from 240 to 700 nm with A_max <= 2. Spectra that end after 450 nm are read (the missing red end is extrapolated), but
@@ -218,23 +221,49 @@ def confidence_level(sd, thr):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("files", nargs="+")
-    ap.add_argument("--out", required=True, help="output directory")
-    ap.add_argument("--solvent", default="methanol")
-    ap.add_argument("--model", default=DEFAULT_MODEL, help="main model directory (default models/main)")
-    ap.add_argument("--aux-model", default=DEFAULT_AUX, help="auxiliary model: alkaloid/quinone/betalain/phyllobilin scaffolds and "
-                                                             "leaf pigments (default models/auxiliary)")
-    ap.add_argument("--no-aux", action="store_true", help="do not run the auxiliary model")
-    ap.add_argument("--pigment-free-model", default=DEFAULT_PIGMENT_FREE, help="pigment-free embedding directory")
-    ap.add_argument("--no-pigment-free", action="store_true", help="do not compute the pigment-free similarity")
-    ap.add_argument("--rename", nargs="*", default=[], help="OLD=NEW: rename samples")
-    ap.add_argument("--sample-table", help="CSV with columns sample, plant_part: leaf pigments in a non-leaf extract are flagged")
-    ap.add_argument("--neighbours", type=int, default=3)
-    ap.add_argument("--no-figure", action="store_true")
+    ap = argparse.ArgumentParser(prog="python -m chromoscaf", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("files", nargs="+", metavar="FILE",
+                    help="spectrum files: delimited text, .sp, .jdx/.dx, .spc or .xlsx; one file may hold several samples")
+    ap.add_argument("--out", required=True, metavar="DIR", help="output directory, created if missing; required")
+    ap.add_argument("--solvent", default="methanol",
+                    help="solvent of the spectra; only checked: a warning is printed if it is not methanol or ethanol, "
+                         "the predictions do not change (default: methanol)")
+    ap.add_argument("--model", default=DEFAULT_MODEL, metavar="DIR",
+                    help="main model directory (default: models/main, or $CHROMOSCAF_MODEL)")
+    ap.add_argument("--aux-model", default=DEFAULT_AUX, metavar="DIR",
+                    help="auxiliary model: alkaloid/quinone/betalain/phyllobilin scaffolds and leaf pigments "
+                         "(default: models/auxiliary, or $CHROMOSCAF_AUX_MODEL)")
+    ap.add_argument("--no-aux", action="store_true", help="do not run the auxiliary model (default: run it)")
+    ap.add_argument("--pigment-free-model", default=DEFAULT_PIGMENT_FREE, metavar="DIR",
+                    help="pigment-free embedding directory (default: models/pigment_free_embedding, "
+                         "or $CHROMOSCAF_PIGMENT_FREE_MODEL)")
+    ap.add_argument("--no-pigment-free", action="store_true",
+                    help="do not compute the pigment-free similarity (default: compute it)")
+    ap.add_argument("--rename", nargs="*", default=[], metavar="OLD=NEW",
+                    help="rename samples, e.g. --rename S1=leaf_MeOH S2=bark_MeOH (default: keep the names in the files)")
+    ap.add_argument("--sample-table", metavar="CSV",
+                    help="CSV with columns sample, plant_part: leaf pigments in a non-leaf extract are flagged (default: none)")
+    ap.add_argument("--neighbours", type=int, default=3, metavar="N",
+                    help="number of nearest samples listed for each sample in the neighbour tables (default: 3)")
+    ap.add_argument("--no-figure", action="store_true",
+                    help="do not draw chromoscaf_supergroups.png (default: draw it)")
     a = ap.parse_args()
+    bad = [s for s in a.rename if "=" not in s]
+    if bad:
+        ap.error(f"--rename expects OLD=NEW, got: {' '.join(bad)}")
+    if a.neighbours < 1:
+        ap.error("--neighbours must be at least 1")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    options = {"files": [Path(f).name for f in a.files], "solvent": a.solvent,
+               "model": Path(a.model).name, "auxiliary_model": None if a.no_aux else Path(a.aux_model).name,
+               "pigment_free_model": None if a.no_pigment_free else Path(a.pigment_free_model).name,
+               "rename": a.rename, "sample_table": Path(a.sample_table).name if a.sample_table else None,
+               "neighbours": a.neighbours, "figure": not a.no_figure}
+    print("ChromoScaf options: " + ", ".join(f"{k}={v}" for k, v in options.items()), flush=True)
+    with open(out / "chromoscaf_run_options.json", "w", encoding="utf-8") as fh:
+        json.dump(options, fh, ensure_ascii=False, indent=1)
     mdir = Path(a.model)
     if not (mdir / "cnn_ensemble.pt").exists():
         sys.exit(f"No model found in {mdir} (run download_weights.py, or set --model / CHROMOSCAF_MODEL)")

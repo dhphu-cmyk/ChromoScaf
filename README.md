@@ -158,10 +158,25 @@ replaces the missing red end by an exponential decay (it prints a warning only b
 outputs of spectra that end before 700 nm are not reliable (section 4); for such spectra, read only the bands below 400 nm and their
 scaffolds. Text files whose header mentions transmittance (%T) are converted to absorbance.
 
-**Options**: `--sample-table samples.csv` (columns `sample`, `plant_part`; leaf pigments in a non-leaf extract are flagged),
-`--no-figure`, `--no-aux` (skip the auxiliary model), `--no-pigment-free`, `--rename OLD=NEW`, `--model DIR` (main model folder,
-default `models/main`), `--aux-model DIR` (default `models/auxiliary`), `--pigment-free-model DIR`. The model folders can also be set
-with the environment variables `CHROMOSCAF_MODEL`, `CHROMOSCAF_AUX_MODEL` and `CHROMOSCAF_PIGMENT_FREE_MODEL`.
+**Options** (`python -m chromoscaf --help` gives the same list):
+
+| Option | Meaning |
+|---|---|
+| `FILE ...` | one or more spectrum files (formats above); a file may hold several samples |
+| `--out DIR` | output folder (required; created if missing) |
+| `--sample-table samples.csv` | columns `sample`, `plant_part`; leaf pigments in a non-leaf extract are flagged |
+| `--solvent` | solvent of the spectra (default `methanol`); only checked: a warning is printed if it is not methanol or ethanol, the predictions do not change |
+| `--rename OLD=NEW ...` | rename samples; put the spectrum files before this option |
+| `--neighbours N` | number of nearest samples listed per sample in the neighbour tables (default 3) |
+| `--no-figure` | do not draw `chromoscaf_supergroups.png` |
+| `--no-aux` | skip the auxiliary model (alkaloid, quinone, betalain and phyllobilin scaffolds; leaf pigments) |
+| `--no-pigment-free` | skip the pigment-free similarity |
+| `--model DIR` | main model folder (default `models/main`) |
+| `--aux-model DIR` | auxiliary model folder (default `models/auxiliary`) |
+| `--pigment-free-model DIR` | pigment-free embedding folder (default `models/pigment_free_embedding`) |
+
+The model folders can also be set with the environment variables `CHROMOSCAF_MODEL`, `CHROMOSCAF_AUX_MODEL` and
+`CHROMOSCAF_PIGMENT_FREE_MODEL`. The options of a run are printed when it starts and written to `chromoscaf_run_options.json`.
 
 **Outputs** (in `--out`):
 
@@ -177,6 +192,7 @@ with the environment variables `CHROMOSCAF_MODEL`, `CHROMOSCAF_AUX_MODEL` and `C
 | `chromoscaf_root_classes.csv`, `chromoscaf_root_classes_aux.csv` | raw class shares (reference only) |
 | `chromoscaf_supergroup_definition.csv` | classes of each super-group |
 | `chromoscaf_supergroups.png` | stacked bar chart of the super-groups |
+| `chromoscaf_run_options.json` | the options of the run (file names only, no folder paths) |
 
 **Reading the scaffold profile.** The probabilities are not changed by this step; it only states what the UV spectrum supports.
 Each scaffold has a reliability level, set from measured spectra of reference compounds (section 3) and from the recall at precision
