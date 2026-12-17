@@ -1,0 +1,27 @@
+{
+ "files": {
+  "ChromoScaf_weights_v1.0.0.zip": {
+   "md5": "cd585657280ff41e962f9bf6fd35a764",
+   "size": 758439165
+  }
+ },
+ "contents": {
+  "ChromoScaf_weights_v1.0.0.zip": {
+   "models/main/band_calibration.json": "e8736248412142574758b7c2ab934a8b",
+   "models/main/calibration.json": "5195a64a496bfceaea2123c15974f5c3",
+   "models/main/cnn_ensemble.pt": "8a4e437f3a4d77ffc39fdaf2df12643f",
+   "models/main/domain_mahalanobis.npz": "5cad77f414849746857ee255473fd34b",
+   "models/main/domain_reference.npz": "b735ec1edee63f13bcf7a0a2cb3e6055",
+   "models/main/embedding.pt": "52db8d9a2465570e0cf0a0d233c042f8",
+   "models/main/manifest.json": "db18411d0b1a9b73d801953a0a117bcb",
+   "models/main/scaffold_profile.json": "5b6d0950696a12e7cc2d8beeda29af8f",
+   "models/main/scaffold_recognition_ceiling.json": "d18a2d01ac1f718f5e1552f31f5ab365",
+   "models/auxiliary/cnn_ensemble.pt": "fa3a6bad09b197d2a01171f0ff4410d8",
+   "models/auxiliary/leaf_pigment_thresholds.json": "761d8569c5bfa1b6f93006fd9a5ad85d",
+   "models/auxiliary/manifest.json": "97b0ca7bed9ba7f623b351e12bd2185c",
+   "models/pigment_free_embedding/embedding.pt": "d7a7b96b67758b73c8d4f3b3d8e3fe36",
+   "models/pigment_free_embedding/manifest.json": "b150a6828df11afa55e08d4e081e875d",
+   "models/LICENSE-WEIGHTS.md": "1b6de35110b0e36b5959ad652fe728e9"
+  }
+ }
+}
