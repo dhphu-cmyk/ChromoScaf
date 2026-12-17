@@ -4,7 +4,7 @@ ChromoScaf (Chromophore + Scaffold) reads the UV-Vis spectrum (240–700 nm) of 
 chromophore families and scaffolds contribute to it. It is an ensemble of 1D convolutional neural networks trained on simulated
 mixtures of reference spectra. Outputs are shares of absorption area and calibrated probabilities, not concentrations.
 
-Software version 1.0.1 (outputs identical to 1.0.0; corrected numbers in this README and in the report text); model weights
+Software version 1.0.2 (outputs identical to 1.0.0; 1.0.1 corrected numbers in this README and in the report text; 1.0.2 documents every option and records the options of a run); model weights
 version 1.0.0. This is the code of the article "ChromoScaf: deep-learning inference of natural-product scaffolds from UV–Vis
 spectra of crude plant extracts" (section 7). The trained
 weights, the calibration files and the data behind the article are in the Zenodo data record (section 5).
